@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-910-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9103",
+  "ontologySha256": "da5e369382e58c0aeb95ad6f19c4dfbbdc01fe5620ecd54095f1e9f6002cf74a",
+  "ontologyMetadataSha256": "8cd6bc114693a1bd173a059f99f81e987f5a48a94cc032a909b939865864f9b3",
+  "sdkTreeSha256": "9a2fd8a93d8ff5a4ba10ec3acea5db1cabb0a8df7bd97c2a8531ed9d93c3ddac",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e7aa4be42a553f9b7f134df238958466c6a61d324518b83ba9121228b381c987"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f24d747e70135372ff29a05583d645961d9641ab52b19f225f2f1db60410987a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "abdde50f35dc2cf5c1dffaea6357d1bea2a1347d417b9fcdeaf8ca0ac5ba3cf5"
+    },
+    {
+      "path": "sdk/ontology/actions/activateConservationGovernor.ts",
+      "sha256": "af3841712cc0947e71251dab51cda4291c11bd523a9724f18d265e9bd9902886"
+    },
+    {
+      "path": "sdk/ontology/actions/conductWelfareScreening.ts",
+      "sha256": "e86deb9428214d2cc1fb0cb1669783361c80b45bc233270cd0e948a1c6a1a681"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeSpecimenRelease.ts",
+      "sha256": "3e1f3205d6d29f324042c6ae9958805ae849eb7acf3fa8ee5cd7f72b08069b53"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeSpecimenTransfer.ts",
+      "sha256": "184fb7b705d231ba8e843feb34879f26a219f5878cebcbf8ab224aefaccb1ad1"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSpecimenIntake.ts",
+      "sha256": "ab93c5282a84fdbab364bc1b8c244cae83307e12636554ef4bac9468f2752af7"
+    },
+    {
+      "path": "sdk/ontology/actions/submitJurisdictionAssessment.ts",
+      "sha256": "6a138e6c94bc597ae50881a7a95377a5a2f4660638d89bfba5e7ea574113e87d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "91ecd2ae7abfa7c1abe80d4c336b349151d407aadad11e779b764fc0f1ff7f80"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b880adcc5ecac41cfafa2ef56b1a3e789ea2a490599cd76d4e76cb1dac7713ad"
+    },
+    {
+      "path": "sdk/ontology/objects/ConservationGovernor.ts",
+      "sha256": "5c5e3370881169b4e9f45ab98b20890a6c661c34de3f6a6a497e4d70414c7a48"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "57ce0a93d72eda411218e326f35c67583e6ae42d0a693bef55db9bb396ab21f5"
+    },
+    {
+      "path": "sdk/ontology/objects/SpecimenIntake.ts",
+      "sha256": "232bd9e95b1b4057922e8504208e5c2dbbe96954b534845d940d6203ef3f8b8c"
+    },
+    {
+      "path": "sdk/ontology/objects/SpecimenRelease.ts",
+      "sha256": "79d28b026ce1333b7d7030ebcaebf191b641abe206513b9d77d1e152bf75589b"
+    },
+    {
+      "path": "sdk/ontology/objects/SpecimenTransfer.ts",
+      "sha256": "50dee16fb441875572a3622610def42ce4a5a44567c31f3d321dda87a42722b2"
+    },
+    {
+      "path": "sdk/ontology/objects/WelfareScreening.ts",
+      "sha256": "546a3c42cb81fa850b989a3c5713f9e177c0412827e2dd86fb08126da65c23a8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
