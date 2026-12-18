@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { WelfareScreening } from './WelfareScreening.js';
-import type { ConservationGovernor } from './ConservationGovernor.js';
+import type { Isic9103ConceptNode } from './Isic9103ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SpecimenIntake {
+export namespace Isic9103CrosswalkEdge {
   export type PropertyKeys =
-    | 'conditionGrade'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'originFacility'
-    | 'quarantineRequired'
-    | 'speciesTaxonomy'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingEntity: $SingleLinkAccessor<ConservationGovernor>;
-    readonly jurisdictionAssessments: JurisdictionAssessment.ObjectSet;
-    readonly welfareScreenings: WelfareScreening.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9103ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConditionGrade'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly conditionGrade: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace SpecimenIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +82,33 @@ export namespace SpecimenIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginFacility'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originFacility: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuarantineRequired'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quarantineRequired: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesTaxonomy'
+     *   display name: 'TargetConceptCode'
      */
-    readonly speciesTaxonomy: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace SpecimenIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SpecimenIntake, SpecimenIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9103CrosswalkEdge, Isic9103CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpecimenIntake.Props = keyof SpecimenIntake.Props,
-  > = $Osdk.Instance<SpecimenIntake, OPTIONS, K>;
+    K extends keyof Isic9103CrosswalkEdge.Props = keyof Isic9103CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9103CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpecimenIntake.Props = keyof SpecimenIntake.Props,
+    K extends keyof Isic9103CrosswalkEdge.Props = keyof Isic9103CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SpecimenIntake extends $ObjectTypeDefinition {
+export interface Isic9103CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SpecimenIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9103CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SpecimenIntake.ObjectSet;
-    props: SpecimenIntake.Props;
-    linksType: SpecimenIntake.Links;
-    strictProps: SpecimenIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SpecimenIntake';
-    description: 'A registered living-specimen intake event at a botanical garden, zoological park, or nature reserve, capturing origin, species classification, and initial condition assessment.';
-    displayName: 'Specimen Intake Record';
+    objectSet: Isic9103CrosswalkEdge.ObjectSet;
+    props: Isic9103CrosswalkEdge.Props;
+    linksType: Isic9103CrosswalkEdge.Links;
+    strictProps: Isic9103CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9103CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9103 concepts to external registries.';
+    displayName: 'ISIC-9103 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,30 @@ export interface SpecimenIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingEntity: $ObjectMetadata.Link<ConservationGovernor, false>;
-      jurisdictionAssessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
-      welfareScreenings: $ObjectMetadata.Link<WelfareScreening, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9103ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConditionGrade'
+       *   display name: 'CanonicalTargetId'
        */
-      conditionGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface SpecimenIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +217,33 @@ export interface SpecimenIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginFacility'
+       *   display name: 'OntologyVerificationState'
        */
-      originFacility: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuarantineRequired'
+       *   display name: 'RepositoryAnchorId'
        */
-      quarantineRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesTaxonomy'
+       *   display name: 'TargetConceptCode'
        */
-      speciesTaxonomy: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface SpecimenIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SpecimenIntake';
+    rid: 'ri.Isic9103CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SpecimenIntake = {
+export const Isic9103CrosswalkEdge = {
   type: 'object',
-  apiName: 'SpecimenIntake',
+  apiName: 'Isic9103CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SpecimenIntake',
+    rid: 'ri.Isic9103CrosswalkEdge',
   },
-} satisfies SpecimenIntake & { internalDoNotUseMetadata: { rid: string } } as SpecimenIntake;
+} satisfies Isic9103CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9103CrosswalkEdge;
